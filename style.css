@@ -1,0 +1,342 @@
+/* =========================================================
+   Maria Kuzina — Hero cinématographique  |  16:9
+   Positions en "cqw" (1cqw = 1 % de la largeur de la scène).
+   Les textes marqués data-fit sont ajustés par script.js
+   à une largeur précise.
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root {
+  --ivory: #fbf7ef;
+  --gold: #c9a45f;
+  --black: #120d09;
+  /* mini-image floue de la photo : donne les vraies couleurs dès le premier instant */
+  --tiny: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAASACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzXxTplzpGvXEV3EQOQrj7r4HOD+NOM8bRXWF6W0a/+PGrPjS7vbmeFWu7m8tJP3lvLLht4xtYggewH4VJ4UQ3F/crFCrsIANsqHsck9D/ACrmv7lzdK8ja8KR2mq6YmlXLlWjsi8O2RlIkLHLADqQMdfX3re8LJH4r0SPTbm+WGS23wSTuOWx904JHJz+lUfB+mq80niC6ZPMmDfZUjwAsfQsQOnTGP8AGrGpzS29/Y/2TDaR3t6x3ecAokCjPOATn0PXnrWLbbaOlxSijifEBK+I441JCKAAo6Acdq7rwZHGtrcSKihyzqWA5xu6Zoopv4UZx+JlOb90LlI/kVZpAFXgAcH+ddjoiqLS8mCgSokarJj5lBHIB7CiioW5q9j/2Q==);
+  --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  background: var(--black);
+  color: var(--ivory);
+}
+
+body {
+  font-family: var(--font-display);
+  /* Contraste modéré : les traits fins restent visibles sur petit écran */
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 11;
+  overflow: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+
+/* ---------- Scène ---------- */
+/* Occupe exactement l'écran visible */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  /* Pas de bandes noires : si l'écran n'est pas en 16:9, on voit les couleurs de la photo */
+  background: var(--black) var(--tiny) center / cover no-repeat;
+}
+
+/* Taille fixe de référence, réduite par script.js via --s.
+   L'image est visible tout de suite ; seuls les textes attendent le démarrage de l'animation. */
+.plate {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1920px;
+  height: 1072px;
+  transform: translate(-50%, -50%) scale(var(--s, 1));
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.plate:not(.ready) > :not(.bg) { visibility: hidden; }
+
+/* ---------- Arrière-plan ---------- */
+.bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--black) var(--tiny) center / cover no-repeat;
+}
+
+.bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 38% 50%;
+  will-change: transform;
+}
+
+/* Lumières chaudes (dégradés simples, sans flou ni mélange coûteux) */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glow-lamp {
+  top: 9cqw; left: 89.4cqw; width: 11cqw; height: 15cqw;
+  background: radial-gradient(closest-side, rgba(255, 214, 150, .34), rgba(255, 190, 110, 0));
+}
+.glow-candle {
+  top: 26cqw; left: 89.8cqw; width: 10cqw; height: 10cqw;
+  background: radial-gradient(closest-side, rgba(255, 200, 120, .3), rgba(255, 180, 90, 0));
+}
+
+/* ---------- Logo et navigation ---------- */
+.logo {
+  position: absolute;
+  top: .31cqw;
+  left: 5.05cqw;
+  width: 16.5cqw;
+  height: 8.7cqw;
+}
+
+.logo img { display: block; width: 100%; height: 100%; }
+
+.divider {
+  position: absolute;
+  top: 2.4cqw;
+  left: 22.9cqw;
+  width: 2px;
+  height: 4.6cqw;
+  background: linear-gradient(180deg, rgba(201, 164, 95, .4), var(--gold) 30%, var(--gold) 70%, rgba(201, 164, 95, .4));
+  transform-origin: top;
+}
+
+.nav a {
+  position: absolute;
+  top: 3.65cqw;
+  margin-top: -.5em;
+  font-size: 1.5cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav a:nth-child(1) { left: 27.2cqw; }
+.nav a:nth-child(2) { left: 35.9cqw; }
+.nav a:nth-child(3) { left: 44.8cqw; }
+
+.nav a.active::after {
+  content: "";
+  position: absolute;
+  left: -.1cqw;
+  right: -.1cqw;
+  bottom: -.85cqw;
+  height: 2px;
+  background: var(--gold);
+}
+
+.menu {
+  position: absolute;
+  top: 3cqw;
+  left: 93.94cqw;
+  width: 2.5cqw;
+  height: 1.6cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.menu i { display: block; height: 2px; background: var(--ivory); }
+
+/* ---------- Introduction ---------- */
+.eyebrow-line {
+  position: absolute;
+  top: 11.45cqw;
+  height: 1px;
+  background: rgba(251, 247, 239, .8);
+}
+
+.el-left  { left: 4.78cqw; width: 9.4cqw; transform-origin: right; }
+.el-right { left: 40.4cqw; width: 10.9cqw; transform-origin: left; }
+
+.eyebrow {
+  position: absolute;
+  top: 11.34cqw;
+  left: 15.3cqw;
+  margin-top: -.5em;
+  font-size: 1.15cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Titre ---------- */
+.mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: .1em 0 .06em;
+  margin: -.1em 0 -.06em;
+}
+
+.inner { display: inline-block; }
+
+h1 {
+  position: absolute;
+  top: 17.08cqw;
+  left: 5.5cqw;
+  margin-top: -.5em;
+  font-size: 7.4cqw;
+  font-weight: 500;
+  font-variation-settings: "opsz" 20;
+  line-height: 1;
+  letter-spacing: .005em;
+  white-space: nowrap;
+}
+
+.broker {
+  position: absolute;
+  top: 22.9cqw;
+  left: 19cqw;
+  margin-top: -.5em;
+  font-size: 3.2cqw;
+  font-style: italic;
+  font-weight: 500;
+  font-variation-settings: "opsz" 16;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tagline {
+  position: absolute;
+  top: 26.2cqw;
+  left: 17.27cqw;
+  font-size: 1.35cqw;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tag-line { display: block; }
+
+/* ---------- Bouton ---------- */
+.cta {
+  position: absolute;
+  top: 32.03cqw;
+  left: 18.94cqw;
+  width: 22cqw;
+  height: 3.6cqw;
+  border: 1.5px solid rgba(251, 247, 239, .95);
+  transition: background .4s, border-color .4s;
+}
+
+.cta:hover { background: rgba(251, 247, 239, .1); border-color: var(--gold); }
+
+.cta-text {
+  position: absolute;
+  top: 50%;
+  left: 5.2cqw;
+  margin-top: -.5em;
+  font-size: 1.3cqw;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cta svg {
+  position: absolute;
+  top: 50%;
+  left: 17cqw;
+  width: 1.4cqw;
+  margin-top: -.25cqw;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+
+.cta:hover svg { transform: translateX(.7cqw); }
+
+/* ---------- Badges USA Property Awards (position inchangée) ---------- */
+.award {
+  position: absolute;
+  top: 38.51cqw;
+  width: 4cqw;
+  height: 15.8cqw;
+}
+
+.aw-1 { left: 13.31cqw; }
+.aw-2 { left: 20.01cqw; }
+.aw-3 { left: 26.26cqw; }
+.aw-4 { left: 32.51cqw; }
+.aw-5 { left: 38.99cqw; }
+
+/* ---------- WhatsApp ---------- */
+.whatsapp {
+  position: absolute;
+  top: 49.9cqw;
+  left: 2.2cqw;
+  width: 4.3cqw;
+  height: 4.3cqw;
+  border-radius: 50%;
+  box-shadow: 0 .3cqw 1cqw rgba(0, 0, 0, .45);
+  transition: transform .3s;
+}
+
+.whatsapp:hover { transform: scale(1.08); }
+.whatsapp img { display: block; width: 100%; height: 100%; }
+
+.whatsapp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 211, 102, .7);
+  animation: wa-ring 2.6s ease-out infinite;
+}
+
+@keyframes wa-ring {
+  0%   { transform: scale(1);   opacity: .8; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* ---------- Bouton "Replay" (discret) ---------- */
+.replay {
+  position: absolute;
+  top: 1cqw;
+  left: 50%;
+  font-size: 1.2cqw;
+  font-style: italic;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .4s;
+}
+
+.replay:hover,
+.replay:focus-visible { opacity: 1; }
+
+/* ---------- Accessibilité ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .glow, .whatsapp::after { display: none; }
+}

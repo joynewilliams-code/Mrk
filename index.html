@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <title>Maria Kuzina — Miami Luxury Real Estate</title>
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.plate:not(.ready) > :not(.bg) { visibility: visible; }</style></noscript>
+</head>
+<body>
+
+  <main class="stage" id="stage">
+    <!-- Scène 16:9 de 1920×1072 px, redimensionnée par script.js -->
+    <div class="plate" id="plate">
+
+      <!-- Arrière-plan -->
+      <div class="bg">
+        <img id="bg-img" src="plate.jpg"
+             alt="Maria Kuzina, courtière et propriétaire, dans un salon luxueux de Miami">
+      </div>
+      <div class="glow glow-lamp" id="glow-lamp"></div>
+      <div class="glow glow-candle" id="glow-candle"></div>
+
+      <!-- Logo et navigation -->
+      <a class="logo" id="logo" href="#top">
+        <img src="logo.png" alt="Miami Luxury Real Estate">
+      </a>
+      <span class="divider" id="divider"></span>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a class="active" href="#home" data-fit="4.9">Home</a>
+        <a href="#about" data-fit="5.3">About</a>
+        <a href="#contact" data-fit="7.2">Contact</a>
+      </nav>
+      <button class="menu" id="menu" type="button" aria-label="Ouvrir le menu">
+        <i></i><i></i><i></i>
+      </button>
+
+      <!-- Introduction -->
+      <span class="eyebrow-line el-left" id="el-left"></span>
+      <p class="eyebrow" id="eyebrow" data-fit="24">Miami Luxury Real Estate</p>
+      <span class="eyebrow-line el-right" id="el-right"></span>
+
+      <!-- Titre -->
+      <h1 id="title" data-fit="47.3" aria-label="Maria Kuzina">
+        <span class="mask"><span class="inner" id="word-1">MARIA</span></span>
+        <span class="mask"><span class="inner" id="word-2">KUZINA</span></span>
+      </h1>
+      <p class="broker" id="broker" data-fit="23">
+        <span class="mask"><span class="inner" id="broker-inner">Broker / Owner</span></span>
+      </p>
+      <p class="tagline" id="tagline" data-fit="29">
+        <span class="tag-line">Exceptional properties.</span>
+        <span class="tag-line">Extraordinary lifestyle.</span>
+      </p>
+
+      <!-- Bouton -->
+      <a class="cta" id="cta" href="#contact">
+        <span class="cta-text" data-fit="10.2">Contact me</span>
+        <svg viewBox="0 0 40 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M0 7h38M32 1l6 6-6 6"/>
+        </svg>
+      </a>
+
+      <!-- Badges USA Property Awards -->
+      <img class="award aw-1" src="award-1.png" alt="USA Property Awards — Award Winner 2022-2023">
+      <img class="award aw-2" src="award-2.png" alt="USA Property Awards — Best Real Estate Agency Single Office USA 2023-2024">
+      <img class="award aw-3" src="award-3.png" alt="USA Property Awards — Best Real Estate Agency Single Office Florida, USA 2023-2024">
+      <img class="award aw-4" src="award-4.png" alt="USA Property Awards — Best Real Estate Agency Marketing Florida, USA 2023-2024">
+      <img class="award aw-5" src="award-5.png" alt="USA Property Awards — Best Real Estate Agency Marketing USA 2023-2024">
+
+      <!-- WhatsApp : remplace XXXXXXXXXXX par le numéro de Maria, avec l'indicatif pays, sans + ni espaces -->
+      <a class="whatsapp" id="whatsapp" href="https://wa.me/XXXXXXXXXXX" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">
+        <img src="whatsapp.png" alt="">
+      </a>
+
+      <!-- Relancer l'animation (visible au survol, ou touche R) -->
+      <button class="replay" id="replay" type="button">Replay</button>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
